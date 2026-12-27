@@ -10,7 +10,10 @@ public class GameManager : MonoBehaviour {
     public int money;
     public int hunterBase;
     public int deerBase;
-    public GameObject shopPanel;
+    public GameObject[] shopPanelObjects;
+    public AudioSource shopPanelAudio;
+    public GameObject[] nonShopPanelObjects;
+    public AudioSource nonShopPanelAudio;
     public Upgrade[] upgrades;
 
     // deer parameters
@@ -20,7 +23,7 @@ public class GameManager : MonoBehaviour {
     float spawnDeerEvery = 2;
     bool shopOpen;
 
-    // hunter tings
+    // hunter things
     float hunterInterval = 5;
     float hunterShootTimer;
 
@@ -67,12 +70,19 @@ public class GameManager : MonoBehaviour {
     }
 
     public void ToggleShop() {
+        shopOpen = !shopOpen;
+        foreach (var spo in shopPanelObjects) {
+            spo.SetActive(shopOpen);
+        }
+        foreach (var nspo in nonShopPanelObjects) {
+            nspo.SetActive(!shopOpen);
+        }
         if (shopOpen) {
-            shopPanel.SetActive(false);
-            shopOpen = false;
+            shopPanelAudio.Play();
+            nonShopPanelAudio.Pause();
         } else {
-            shopPanel.SetActive(true);
-            shopOpen = true;
+            nonShopPanelAudio.Play();
+            shopPanelAudio.Pause();
         }
     }
 
