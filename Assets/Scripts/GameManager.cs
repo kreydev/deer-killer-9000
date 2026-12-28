@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour {
     public GameObject[] nonShopPanelObjects;
     public AudioSource nonShopPanelAudio;
     public Upgrade[] upgrades;
+    public Material bgMaterial;
+    public Texture2D[] backgrounds;
     public TimeOfDay timeOfDay;
     public float timeOfDayTimer;
 
@@ -40,6 +42,7 @@ public class GameManager : MonoBehaviour {
             timeOfDayTimer = 0;
             ++timeOfDay;
             if ((int)timeOfDay == 4) timeOfDay = 0;
+            bgMaterial.mainTexture = backgrounds[(int)timeOfDay];
         }
     }
     

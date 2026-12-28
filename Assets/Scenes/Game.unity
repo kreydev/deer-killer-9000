@@ -486,8 +486,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deerPrefab: {fileID: 509716288821905582, guid: 7a85af56b528c43f6a53a492af678bf8, type: 3}
-  deadDeer: 0
-  money: 0
   hunterBase: 2
   deerBase: 5
   shopPanelObjects:
@@ -524,6 +522,14 @@ MonoBehaviour:
     increaseType: 1
     priceText: {fileID: 1274779838}
     ownedCountText: {fileID: 1274779837}
+  bgMaterial: {fileID: 2100000, guid: bfe15e95620da44cc9f0ff539d204d61, type: 2}
+  backgrounds:
+  - {fileID: 2800000, guid: 6d36d1ec8652fb671b6b47c9349cb103, type: 3}
+  - {fileID: 2800000, guid: 54f1d351fece62a94a00ed3adc4916d4, type: 3}
+  - {fileID: 2800000, guid: 637a5e46f79d184c4a6b8b05c8850e4b, type: 3}
+  - {fileID: 2800000, guid: 154816eed3bde3d9eae45980e8573f2b, type: 3}
+  timeOfDay: 0
+  timeOfDayTimer: 0
 --- !u!1 &417237183
 GameObject:
   m_ObjectHideFlags: 0
@@ -2286,6 +2292,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deadDeer: {fileID: 249088728}
   money: {fileID: 980116754}
+  gm: {fileID: 0}
 --- !u!1 &1777357147
 GameObject:
   m_ObjectHideFlags: 0
