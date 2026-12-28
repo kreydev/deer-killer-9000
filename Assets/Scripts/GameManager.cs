@@ -3,11 +3,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+public enum TimeOfDay {
+    Morning = 0,
+        Day = 1,
+    Evening = 2,
+      Night = 3
+}
+
 public class GameManager : MonoBehaviour {
     // publics
     public GameObject deerPrefab;
-    public int deadDeer;
-    public int money;
     public int hunterBase;
     public int deerBase;
     public GameObject[] shopPanelObjects;
@@ -15,6 +20,8 @@ public class GameManager : MonoBehaviour {
     public GameObject[] nonShopPanelObjects;
     public AudioSource nonShopPanelAudio;
     public Upgrade[] upgrades;
+    public TimeOfDay timeOfDay;
+    public float timeOfDayTimer;
 
     // deer parameters
     float spawnZ = 20;
@@ -27,7 +34,23 @@ public class GameManager : MonoBehaviour {
     float hunterInterval = 5;
     float hunterShootTimer;
 
+    void TimeOfDayUpdate() {
+        timeOfDayTimer += Time.deltaTime;
+        if (timeOfDayTimer >= 10) { // change this to like a minute and a half later
+            timeOfDayTimer = 0;
+            ++timeOfDay;
+            if ((int)timeOfDay == 4) timeOfDay = 0;
+        }
+    }
+    
+    void Start() {
+        Inventory.Init();
+    }
+    
     void Update() {
+        TimeOfDayUpdate();
+        Inventory.Tick();
+    
         // deer spawning
         if (deerSpawnTimer > spawnDeerEvery) {
             // spawn a deer in a random pos at the back line
@@ -42,7 +65,7 @@ public class GameManager : MonoBehaviour {
 
         // hunter shooting
         if (hunterShootTimer > hunterInterval && upgrades[0].ownedCount > 0) {
-            money += (int)Mathf.Round(hunterBase + hunterBase* upgrades[0].ownedCount/2 + upgrades[2].ownedCount * 2);
+            Inventory.Delta("money", (int)Mathf.Round(hunterBase + hunterBase* upgrades[0].ownedCount/2 + upgrades[2].ownedCount * 2));
             hunterShootTimer = 0;
         } else {
             hunterShootTimer += (Time.deltaTime + (Time.deltaTime * upgrades[1].ownedCount/2));
@@ -59,7 +82,7 @@ public class GameManager : MonoBehaviour {
             GameObject goHit = hit.collider.gameObject;
             if (goHit.tag == "deer") {
                 // deer was clicked
-                deadDeer++;
+                Inventory.Delta("deer", 1);
                 Destroy(goHit);
             }
         }
@@ -87,13 +110,13 @@ public class GameManager : MonoBehaviour {
     }
 
     public void SellDeer() {
-        money += deadDeer * (deerBase + upgrades[3].ownedCount);
-        deadDeer = 0;
+        Inventory.Delta("money", (int)Inventory.Get("deer") * (deerBase + upgrades[3].ownedCount));
+        Inventory.Clear("deer");
     }
     
     public void BuyUpgrade(int index) {
-        if (money >= upgrades[index].cost) {
-            money -= upgrades[index].cost;
+        if ((int)Inventory.Get("money") >= upgrades[index].cost) {
+            Inventory.Delta("money", -upgrades[index].cost);
             upgrades[index].ownedCount++;
             if (upgrades[index].increaseType == PriceIncrease.add)
                 upgrades[index].cost += (int)Mathf.Round(upgrades[index].priceMod);

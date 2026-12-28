@@ -6,15 +6,15 @@ using UnityEngine.UI;
 public class GameUI : MonoBehaviour {
     public Text deadDeer;
     public Text money;
-    GameManager gm;
-
-    void Start() {
-        gm = GameManager.Singleton();
-    }
+    public GameManager gm;
+    
+    void Start() { gm = GameManager.Singleton(); }
 
     void Update() {
-        deadDeer.text = "dead deer: " + gm.deadDeer;
-        money.text = "money: $" + gm.money;
+        deadDeer.text = "dead deer: " + (int)Inventory.Get("deer");
+        money.text = "money: $" + (int)Inventory.Get("money");
+        
+        
         foreach (Upgrade upgrade in gm.upgrades) {
             upgrade.priceText.text = "$" + upgrade.cost.ToString();
             upgrade.ownedCountText.text = upgrade.ownedCount.ToString();
